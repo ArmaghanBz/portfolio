@@ -47,8 +47,8 @@
       float d = dot(n, uSun), s = sun(n);
       vec3 l = mix(uDark, mix(uMid, uLit, smoothstep(.40, .43, d)), smoothstep(.08, .11, d) * s);
       if (uSea > .5) l = mix(l, vec3(dot(l, vec3(.333))) * 1.04, .75 * (1. - uNight));
-      float warm = 0.; for (int i = 0; i < 12; i++) { float r = length((vW - uLamps[i].xyz) * vec3(1, 1, .7)) / uLamps[i].w; warm += smoothstep(1., .75, r) * .3 + smoothstep(.62, .4, r) * .4; }
-      vec3 h = vW - uTruck; float f = dot(h, uAhead), side = length(h - uAhead * f); warm += smoothstep(0., .15, f) * smoothstep(3.2, 1.5, f) * smoothstep(.12 + f * .3, .08 + f * .26, side) * .9;
+      float warm = 0.; for (int i = 0; i < 12; i++) { float r = length((vW - uLamps[i].xyz) * vec3(1, 1, .7)) / uLamps[i].w; warm += (1. - smoothstep(.75, 1., r)) * .3 + (1. - smoothstep(.4, .62, r)) * .4; }
+      vec3 h = vW - uTruck; float f = dot(h, uAhead), side = length(h - uAhead * f); warm += smoothstep(0., .15, f) * (1. - smoothstep(1.5, 3.2, f)) * (1. - smoothstep(.08 + max(f, 0.) * .26, .12 + max(f, 0.) * .3, side)) * .9;
       c = c * (l + vec3(1.05, .74, .36) * min(warm, 1.) * uNight) + c * uGlow * uNight * .7;
       o = vec4(mix(c, uFog, smoothstep(uFar, uFar * 2.6, length(vW - uEye))), 1.);
     }`);
@@ -57,8 +57,8 @@
   const sky = program('out vec2 v; void main(){ v = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 4. - 1.; gl_Position = vec4(v, .9999, 1.); }', `in vec2 v; out vec4 o; uniform mat4 uCam; uniform vec2 uTan, uShift; uniform vec3 uFog, uTop; uniform float uNight, uTime;
     float h(vec3 p){ return fract(sin(dot(p, vec3(12.9, 78.2, 37.7))) * 43758.5); }
     void main(){ vec3 d = normalize(mat3(uCam) * vec3((v + uShift) * uTan, -1.)); vec3 c = mix(uFog, uTop, smoothstep(-.02, .42, d.z));
-      vec3 g = d * 70., id = floor(g); float r = h(id); vec3 k = fract(g) - .5; float st = step(.93, r) * smoothstep(.22 * fract(r * 91.) + .12, 0., length(k)) * (.65 + .35 * sin(uTime * 2. + r * 400.));
-      c += st * uNight * smoothstep(.02, .2, d.z); float m = distance(d, normalize(vec3(.03, 1., .105))); c = mix(c, vec3(1., .96, .82), smoothstep(.034, .032, m) * uNight); c += vec3(.35, .4, .6) * smoothstep(.2, .03, m) * uNight * .35; o = vec4(c, 1.); }`);
+      vec3 g = d * 70., id = floor(g); float r = h(id); vec3 k = fract(g) - .5; float st = step(.93, r) * (1. - smoothstep(0., .22 * fract(r * 91.) + .12, length(k))) * (.65 + .35 * sin(uTime * 2. + r * 400.));
+      c += st * uNight * smoothstep(.02, .2, d.z); float m = distance(d, normalize(vec3(.03, 1., .105))); c = mix(c, vec3(1., .96, .82), (1. - smoothstep(.032, .034, m)) * uNight); c += vec3(.35, .4, .6) * (1. - smoothstep(.03, .2, m)) * uNight * .35; o = vec4(c, 1.); }`);
 
   // ---- Time of day at each stop: light, mid, shadow, horizon, sky top, night
   const DAY = [
@@ -169,12 +169,13 @@
     const frame = now => {
       if (root.classList.contains('no3d')) return;
       requestAnimationFrame(frame);
-      const dt = Math.min(.05, (now - before) / 1000); before = now;
+      const gap = now - before, dt = Math.min(.05, gap / 1000); before = now;
       if (!still()) time += dt; hop += dt;
       const w = wanted(), k = still() ? 1 : 1 - Math.exp(-dt * 5); p = Math.abs(w - p) < .0004 ? w : mix(p, w, k);
       px = mix(px, still() ? 0 : mx, 1 - Math.exp(-dt * 3)); py = mix(py, still() ? 0 : my, 1 - Math.exp(-dt * 3));
       // Slow device: draw fewer pixels rather than drop frames
-      pace = mix(pace, dt * 1000, .03); if (pace > 26 && quality > .5) { quality -= .2; pace = 16; }
+      if (gap < 800 && time > 2) pace = mix(pace, dt * 1000, Math.min(.15, gap / 550)); // longer gaps mean the window is covered, not that the PC is slow
+      if (pace > 26 && quality > .5) { quality -= .2; pace = 16; }
       if (pace > 42 && quality <= .5) return fail(); // no graphics card: show the still map
       const dpr = Math.min(devicePixelRatio, innerWidth < 760 ? 2 : 1.5) * quality, W = Math.round(canvas.clientWidth * dpr), H = Math.round(canvas.clientHeight * dpr);
       const state = [p, W, H, time, hop < 1].join(); if (state === drawn) return; drawn = state;
