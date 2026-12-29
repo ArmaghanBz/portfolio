@@ -1,171 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Armaghan bin Zahid | Game Developer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Armaghan bin Zahid | Unity Game Developer</title>
+<meta name="description" content="Unity developer in Lahore, Pakistan. Maker of Midtown City Racers, Idle Dhabba and Hearthvale, with studio work in mobile puzzle and multiplayer games.">
+<link rel="canonical" href="https://armaghanbz.github.io/portfolio/">
+<meta name="theme-color" content="#f3b99a">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://armaghanbz.github.io/portfolio/">
+<meta property="og:title" content="Armaghan bin Zahid, Unity game developer">
+<meta property="og:description" content="Drive a truck across a 3D map of Pakistan to see my games: Midtown City Racers, Idle Dhabba, Hearthvale and more.">
+<meta property="og:image" content="https://armaghanbz.github.io/portfolio/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+// Before first paint: is motion on? The visitor's own choice wins over the system setting.
+{ let m; try { m = localStorage.getItem('motion'); } catch {}
+  document.documentElement.classList.add('js');
+  if (m ? m === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('still'); }
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Armaghan bin Zahid","jobTitle":"Unity Developer","url":"https://armaghanbz.github.io/portfolio/","address":{"@type":"PostalAddress","addressLocality":"Lahore","addressCountry":"PK"},"alumniOf":"Bahria University","sameAs":["https://github.com/ArmaghanBz","https://www.linkedin.com/in/armaghan-bin-zahid-31967521a","https://armaghan.itch.io/"]}
+</script>
 </head>
-
 <body>
-    <canvas id="bg-canvas"></canvas>
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="#" class="logo">ABZ</a>
-            <div class="nav-links" style="align-items: center;">
-                <a href="#projects">Work</a>
-                <a href="#skills">Skills</a>
-                <a href="#contact">Contact</a>
-                <a href="assets/resume.pdf" class="btn primary" style="padding: 8px 16px; font-size: 0.85rem;"
-                    download>Download Resume</a>
-            </div>
-            <button class="nav-toggle" aria-label="Toggle navigation">
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
-
-    <main>
-        <section id="home" class="hero">
-            <div class="hero-content">
-                <span class="eyebrow">Hello, I'm</span>
-                <h1>Armaghan bin Zahid</h1>
-                <p class="subtitle">Game Developer</p>
-                <p class="description">Crafting immersive digital experiences with code and creativity. Specializing in
-                    Unity and interactive 3D applications.</p>
-                <div class="cta-group">
-                    <a href="#projects" class="btn primary">View My Work</a>
-                    <a href="#contact" class="btn secondary">Contact Me</a>
-                </div>
-            </div>
-            <div class="hero-visual">
-                <!-- Built-in CSS 3D Cube Animation (replace this entire cube-wrapper block with an <img src="your-gif.gif"> tag if you prefer a GIF) -->
-                <div class="cube-wrapper">
-                    <div class="cube">
-                        <div class="cube-face front"></div>
-                        <div class="cube-face back"></div>
-                        <div class="cube-face right"></div>
-                        <div class="cube-face left"></div>
-                        <div class="cube-face top"></div>
-                        <div class="cube-face bottom"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="projects" class="projects">
-            <div class="section-header">
-                <h2>Selected Work</h2>
-                <div class="line"></div>
-            </div>
-            <div class="project-grid">
-                <article class="project-card">
-                    <img src="assets/project-3.jpg" alt="Drone Shooting Game" class="project-image">
-                    <div class="project-content">
-                        <h3>Drone Shooting Game</h3>
-                        <p>Intense drone combat simulator with realistic physics and aerial engagements.</p>
-                        <div class="tags">
-                            <span>Unity</span>
-                            <span>C#</span>
-                            <span>3D Physics</span>
-                        </div>
-                        <a href="https://play.google.com/store/apps/details?id=com.hw.militarydrone.drone.war"
-                            class="project-link" target="_blank">View Project <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <img src="assets/project-2.jpg" alt="Teacher Grading System" class="project-image">
-                    <div class="project-content">
-                        <h3>Teacher Grading System</h3>
-                        <p>Efficient management system for educators to streamline grading and student tracking.</p>
-                        <div class="tags">
-                            <span>Unity</span>
-                            <span>UI/UX</span>
-                            <span>Data Management</span>
-                        </div>
-                        <a href="https://play.google.com/store/apps/details?id=com.hyperwatcher.gradeplease.school.teacher.simulator&hl=en"
-                            class="project-link" target="_blank">View Project <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <img src="assets/project-1.jpg" alt="Rocket Boost" class="project-image">
-                    <div class="project-content">
-                        <h3>Rocket Boost</h3>
-                        <p>Arcade-style space navigation game testing reflexes and precision.</p>
-                        <div class="tags">
-                            <span>Unity</span>
-                            <span>C#</span>
-                            <span>Mobile</span>
-                        </div>
-                        <a href="https://armaghan.itch.io/rocket-boost" class="project-link" target="_blank">View
-                            Project <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <section id="skills" class="skills">
-            <div class="section-header">
-                <h2>Expertise</h2>
-                <div class="line"></div>
-            </div>
-            <div class="skills-container">
-                <div class="skill-group">
-                    <h3>Development</h3>
-                    <ul class="skill-list">
-                        <li>Unity Engine (2D/3D)</li>
-                        <li>C# Programming</li>
-                        <li>Multiplayer (Photon/Netcode)</li>
-                        <li>Game Physics</li>
-                    </ul>
-                </div>
-                <div class="skill-group">
-                    <h3>Workflow & Tools</h3>
-                    <ul class="skill-list">
-                        <li>Git & Version Control</li>
-                        <li>Performance Optimization</li>
-                        <li>Cross-platform Deployment</li>
-                        <li>Technical Problem Solving</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="contact">
-            <div class="contact-wrapper">
-                <h2>Let's Build Something Together</h2>
-                <p>Always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
-                </p>
-                <a href="mailto:armaghanbinzahid@gmail.com" class="btn primary huge">Say Hello</a>
-
-                <div class="social-links">
-                    <a href="https://github.com/ArmaghanBz" target="_blank" aria-label="GitHub"><i
-                            class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/armaghan-bin-zahid-31967521a" target="_blank"
-                        aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://armaghan.itch.io/" target="_blank" aria-label="Itch.io"><i
-                            class="fas fa-gamepad"></i></a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <p>&copy; 2025 Armaghan bin Zahid. Built with purpose.</p>
-    </footer>
-
-    <script src="js/main.js"></script>
+<a class="skip" href="#racers">Skip to games</a>
+<canvas id="world" aria-hidden="true"></canvas>
+<nav aria-label="Main"><a class="logo" href="#top">Armaghan</a><a href="#racers">Games</a><a class="wide" href="#work">Work</a><a href="#hello">Contact</a><a href="assets/resume.pdf" download="Armaghan-bin-Zahid-Resume.pdf">Résumé</a><button id="motion" type="button" aria-label="Pause animations"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="pl" d="M7 3l14 9-14 9z"/></svg></button></nav>
+<nav class="route" id="route" aria-label="Stops on the road"></nav>
+<button class="go" id="honk" type="button">Honk</button>
+<main>
+<header class="stop first" id="top" data-stop="Start"><div class="intro"><h1>Armaghan bin Zahid</h1><p>I’m a Unity game developer in Lahore. Hop in, I’ll drive you through my work.</p><a class="go" href="#racers">Start the trip</a></div></header>
+<section class="stop" id="racers" data-stop="Midtown City Racers"><div class="card"><video data-auto muted loop playsinline preload="none" poster="assets/racers-hero.webp" aria-label="Trailer footage of toy-like cars racing and drifting through a city"><source src="assets/racers-hero.mp4" type="video/mp4"></video><h2>Midtown City Racers</h2><p>A one-finger arcade racer with 18 cars, 12 races and 3 bosses. Beat a boss and you unlock their car.</p><div class="acts"><a class="go" href="https://play.google.com/store/apps/details?id=com.RespawnLabs.MidtownCityRacers" target="_blank" rel="noopener">Play free on Android</a><button class="go alt" id="watch" type="button">Watch the trailer</button></div></div></section>
+<section class="stop" id="hearthvale" data-stop="Hearthvale"><div class="card"><img src="assets/hearthvale-day.webp" width="980" height="600" alt="Pixel-art village with smoking chimneys beside a stone path"><h2>Hearthvale</h2><p>A cozy pixel farm. Plant turnips, sell the harvest and save up for land of your own. I made it to learn Godot, with help from an AI coding assistant.</p><div class="acts"><a class="go" href="https://armaghan.itch.io/hearthvale" target="_blank" rel="noopener">Play in your browser</a></div></div></section>
+<section class="stop" id="dhabba" data-stop="Idle Dhabba"><div class="card"><video data-auto muted loop playsinline preload="none" poster="assets/dhabba-play.webp" aria-label="Gameplay: customers queue at a chai stall while it is upgraded"><source src="assets/dhabba-play.mp4" type="video/mp4"></video><h2>Idle Dhabba</h2><p>Grow one chai stall into a chain from Karachi to Hunza. The map you’re driving on is its world. In development for phones.</p></div></section>
+<section class="stop" id="work" data-stop="Where I’ve worked"><div class="card"><h2>Where I’ve worked</h2><ol><li><h3>Arcadian Lab</h3><p class="when">Jan 2026 to now. Unity Developer, Lahore</p><p>Prototypes including Tasty Travel, Hexa Loop and Township playables, and full cycles to finished product.</p></li><li><h3>Ajax Studio</h3><p class="when">Mar 2024 to Dec 2025. Unity Developer, Lahore</p><p>Rebuilt a game’s core gameplay on Photon Quantum and developed a scalable social mode.</p></li><li><h3>Magna Software</h3><p class="when">Oct 2023 to Feb 2024. Unity Developer, Belfast</p><p>A multiplayer prototype for the World Kickboxing Association.</p></li><li><h3>Gioco Lab</h3><p class="when">Feb to Nov 2023. Intern, then Unity Developer, Lahore</p><p>Mechanics for hyper-casual games.</p></li></ol></div></section>
+<section class="stop" id="more" data-stop="More games"><div class="card"><h2>More games</h2><ul><li><h3>Tasty Merge</h3><p>A food merging puzzle. I built the mechanic, UI, level tools, remote config, analytics, ads and purchases.</p><a class="link" href="https://play.google.com/store/apps/details?id=com.al.tasty.merge.game" target="_blank" rel="noopener">Google Play</a></li><li><h3>Rocket Boost</h3><p>Rotate, boost and land without touching the walls.</p><a class="link" href="https://armaghan.itch.io/rocket-boost" target="_blank" rel="noopener">Play on itch.io</a></li><li><h3>Drone Strike</h3><p>Command a military drone through combat missions.</p><span class="when">Previously on Google Play</span></li><li><h3>Teacher Grade</h3><p>Find the right answers before your paper is graded.</p><span class="when">Previously on Google Play</span></li><li><h3>Farming Life</h3><p>An idle farming sim on an island.</p><span class="when">Previously on Google Play</span></li></ul></div></section>
+<section class="stop" id="about" data-stop="What I know"><div class="card"><h2>What I know</h2><dl><dt>Gameplay</dt><dd>Unity in 2D and 3D, C#, ECS, physics, UI, performance optimization, some Godot</dd><dt>Multiplayer</dt><dd>Photon Quantum, Netcode for GameObjects, Mirror, matchmaking and rooms</dd><dt>Shipping</dt><dd>Analytics, remote config, ads, in-app purchases, level editors, Git</dd><dt>Studies</dt><dd>BS Computer Science, Bahria University, Lahore. Silver medal, 3.69 GPA. I trained a neural network to <a class="link" href="https://www.kaggle.com/code/armaghanbinzahid/alzheimer-detection" target="_blank" rel="noopener">spot early Alzheimer’s in MRI scans</a> with 94% accuracy.</dd></dl></div></section>
+<footer class="stop last" id="hello" data-stop="Say hello"><div class="bye"><h2>End of the road.<br>Where to next?</h2><p>If you’re making a game, I’d love to help build it.</p>
+<a class="mail" href="mailto:armaghanbinzahid@gmail.com">armaghanbinzahid<wbr>@gmail.com</a>
+<div class="acts"><button class="go" id="copy" type="button">Copy email</button><a class="go alt" href="assets/resume.pdf" download="Armaghan-bin-Zahid-Resume.pdf">Download résumé</a></div>
+<p class="links"><a href="https://github.com/ArmaghanBz" target="_blank" rel="noopener">GitHub</a> <a href="https://www.linkedin.com/in/armaghan-bin-zahid-31967521a" target="_blank" rel="noopener">LinkedIn</a> <a href="https://armaghan.itch.io/" target="_blank" rel="noopener">itch.io</a> <span>© 2026 Armaghan bin Zahid</span></p></div></footer>
+</main>
+<dialog id="trailer" aria-label="Midtown City Racers trailer"><video controls playsinline preload="none" poster="assets/racers-trailer.webp"><source src="assets/racers-trailer.mp4" type="video/mp4"></video><button class="go" type="button">Close</button></dialog>
+<script defer src="js/world-data.js"></script>
+<script defer src="js/world.js" onerror="document.documentElement.classList.add('no3d')"></script>
+<script defer src="js/main.js"></script>
 </body>
-
 </html>

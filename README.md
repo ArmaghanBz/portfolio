@@ -1,43 +1,13 @@
-# 3D Game Developer Portfolio
+# Armaghan bin Zahid, game developer portfolio
 
-A modern, interactive 3D portfolio website showcasing Unity game development projects and skills.
+A road trip across a 3D map of Pakistan. Scrolling drives a truck from Karachi to the mountains, with a stop for each game, while the day turns to night.
 
-## Features
-- Interactive 3D scene using Three.js
-- Smooth scrolling single-page design
-- Project showcase section
-- Skills and experience display
-- Contact form
-- Responsive design
+It is plain HTML, CSS and JavaScript with no build step or libraries. Serve the folder (`python -m http.server`) and open it.
 
-## Technologies Used
-- HTML5
-- CSS3
-- JavaScript
-- Three.js
-- GSAP (for animations)
+- `index.html`: all the text. Each `.stop` section is one stop on the road.
+- `css/style.css`: the cards, menu and stop line.
+- `js/world.js`: the 3D renderer. `STOPS` sets where the truck waits and where the camera sits; `DAY` sets the light at each stop. Both need one entry per `.stop`, in order.
+- `js/world-data.js`: the map model, exported from the Idle Dhabba Blender file (gzipped, base64). It is generated, so don't edit it by hand.
+- `js/main.js`: video clips, pause button, stop line, trailer, copy email and the horn.
 
-## Setup
-1. Clone this repository
-2. Open `index.html` in your web browser
-3. For development, use a local server (e.g., Live Server in VS Code)
-
-## Project Structure
-```
-├── index.html
-├── css/
-│   └── style.css
-├── js/
-│   ├── main.js
-│   ├── scene.js
-│   └── animations.js
-└── assets/
-    └── models/
-```
-
-## Development
-To modify the 3D scene or add new features:
-1. Edit the scene setup in `js/scene.js`
-2. Modify animations in `js/animations.js`
-3. Update content in `index.html`
-4. Style changes in `css/style.css` 
+Browsers without WebGL2 get a still picture of the map instead. Visitors who ask their system for less motion start with the animation paused.
