@@ -101,3 +101,6 @@ dialog video { width: 100%; aspect-ratio: 16/9; border-radius: 12px; background:
   #honk { display: none; }
 }
 .still { scroll-behavior: auto; }
+.no3d .route { display: none; }
+.no3d .bye { margin-left: 0; padding: 28px; border-radius: 26px; background: var(--ink); }
+.no3d .last h2 { font-size: clamp(34px, 5vw, 54px); }

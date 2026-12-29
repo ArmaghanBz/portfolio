@@ -11,3 +11,5 @@ It is plain HTML, CSS and JavaScript with no build step or libraries. Serve the 
 - `js/main.js`: video clips, pause button, stop line, trailer, copy email and the horn.
 
 Browsers without WebGL2 get a still picture of the map instead. Visitors who ask their system for less motion start with the animation paused.
+
+When you change a CSS or JS file, raise its `?v=` number in `index.html`. Otherwise returning visitors get the old file with the new page for up to ten minutes.

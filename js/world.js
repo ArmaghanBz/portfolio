@@ -167,6 +167,7 @@
     };
 
     const frame = now => {
+      if (root.classList.contains('no3d')) return;
       requestAnimationFrame(frame);
       const dt = Math.min(.05, (now - before) / 1000); before = now;
       if (!still()) time += dt; hop += dt;
@@ -174,6 +175,7 @@
       px = mix(px, still() ? 0 : mx, 1 - Math.exp(-dt * 3)); py = mix(py, still() ? 0 : my, 1 - Math.exp(-dt * 3));
       // Slow device: draw fewer pixels rather than drop frames
       pace = mix(pace, dt * 1000, .03); if (pace > 26 && quality > .5) { quality -= .2; pace = 16; }
+      if (pace > 42 && quality <= .5) return fail(); // no graphics card: show the still map
       const dpr = Math.min(devicePixelRatio, innerWidth < 760 ? 2 : 1.5) * quality, W = Math.round(canvas.clientWidth * dpr), H = Math.round(canvas.clientHeight * dpr);
       const state = [p, W, H, time, hop < 1].join(); if (state === drawn) return; drawn = state;
       if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
